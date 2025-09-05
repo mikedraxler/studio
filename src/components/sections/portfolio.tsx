@@ -34,8 +34,8 @@ export default function PortfolioSection() {
             </p>
           </div>
         </div>
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <Card className="md:col-span-2 lg:col-span-2 bg-card/50">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <Card className="lg:col-span-2 bg-card/50">
             <CardHeader>
               <CardTitle className="font-headline">Portfolio Performance</CardTitle>
               <CardDescription>Last 7 months</CardDescription>
