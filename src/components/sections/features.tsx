@@ -47,8 +47,10 @@ export default function FeaturesSection() {
           </div>
         </div>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map((feature) => (
-            <Card key={feature.title} className="flex flex-col items-center text-center p-6 bg-card hover:border-primary/50 transition-all duration-300 transform hover:-translate-y-1">
+          {features.map((feature, index) => (
+            <Card key={feature.title} 
+                  className="flex flex-col items-center text-center p-6 bg-card hover:border-primary/50 transition-all duration-300 transform hover:-translate-y-2 animate-fade-in-up"
+                  style={{ animationDelay: `${index * 150}ms` }}>
               <CardHeader className="p-0">
                 {feature.icon}
                 <CardTitle className="mt-4 font-headline">{feature.title}</CardTitle>

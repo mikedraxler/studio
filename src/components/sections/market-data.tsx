@@ -83,43 +83,45 @@ export default function MarketDataSection() {
             </p>
           </div>
         </div>
-        <div className="mx-auto max-w-5xl mt-12">
+        <div className="mx-auto max-w-5xl mt-12 animate-fade-in-up">
           <Card className="border-0 bg-card/50">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead className="w-[100px]">#</TableHead>
-                  <TableHead>Name</TableHead>
-                  <TableHead>Price</TableHead>
-                  <TableHead>24h %</TableHead>
-                  <TableHead>Market Cap</TableHead>
-                  <TableHead className="text-right">Volume (24h)</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {marketData.map((coin) => (
-                  <TableRow key={coin.id}>
-                    <TableCell>{coin.id}</TableCell>
-                    <TableCell>
-                      <div className="flex items-center gap-3">
-                        {coin.icon}
-                        <div className="font-medium">{coin.name}</div>
-                        <Badge variant="outline" className="text-muted-foreground">{coin.symbol}</Badge>
-                      </div>
-                    </TableCell>
-                    <TableCell>${coin.price.toLocaleString('en-US')}</TableCell>
-                    <TableCell>
-                      <div className={cn("flex items-center gap-1", coin.change > 0 ? "text-green-400" : "text-red-400")}>
-                        {coin.change > 0 ? <ArrowUpRight className="h-4 w-4" /> : <ArrowDownRight className="h-4 w-4" />}
-                        {Math.abs(coin.change)}%
-                      </div>
-                    </TableCell>
-                    <TableCell>${coin.marketCap}T</TableCell>
-                    <TableCell className="text-right">${coin.volume}B</TableCell>
+            <div className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead className="w-[100px] text-center">#</TableHead>
+                    <TableHead>Name</TableHead>
+                    <TableHead className="text-right">Price</TableHead>
+                    <TableHead className="text-right">24h %</TableHead>
+                    <TableHead className="hidden sm:table-cell text-right">Market Cap</TableHead>
+                    <TableHead className="hidden md:table-cell text-right">Volume (24h)</TableHead>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+                </TableHeader>
+                <TableBody>
+                  {marketData.map((coin) => (
+                    <TableRow key={coin.id} className="transition-colors hover:bg-muted/50">
+                      <TableCell className="font-medium text-center">{coin.id}</TableCell>
+                      <TableCell>
+                        <div className="flex items-center gap-3">
+                          {coin.icon}
+                          <div className="font-medium">{coin.name}</div>
+                          <Badge variant="outline" className="hidden sm:inline-flex text-muted-foreground">{coin.symbol}</Badge>
+                        </div>
+                      </TableCell>
+                      <TableCell className="text-right">${coin.price.toLocaleString('en-US')}</TableCell>
+                      <TableCell className="text-right">
+                        <div className={cn("flex items-center justify-end gap-1", coin.change > 0 ? "text-green-400" : "text-red-400")}>
+                          {coin.change > 0 ? <ArrowUpRight className="h-4 w-4" /> : <ArrowDownRight className="h-4 w-4" />}
+                          {Math.abs(coin.change)}%
+                        </div>
+                      </TableCell>
+                      <TableCell className="hidden sm:table-cell text-right">${coin.marketCap.toFixed(1)}T</TableCell>
+                      <TableCell className="hidden md:table-cell text-right">${coin.volume.toFixed(1)}B</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
           </Card>
         </div>
       </div>
