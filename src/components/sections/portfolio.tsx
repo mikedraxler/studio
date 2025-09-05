@@ -24,7 +24,7 @@ const chartConfig = {
 
 export default function PortfolioSection() {
   return (
-    <section id="portfolio" className="w-full py-12 md:py-24 lg:py-32 bg-background/50">
+    <section id="portfolio" className="w-full py-12 md:py-24 lg:py-32 bg-background/50 animate-fade-in-up">
       <div className="container px-4 md:px-6">
         <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
           <div className="space-y-2">
@@ -34,8 +34,8 @@ export default function PortfolioSection() {
             </p>
           </div>
         </div>
-        <div className="grid gap-6 lg:grid-cols-3 animate-fade-in-up">
-          <Card className="lg:col-span-2 bg-card/50">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <Card className="md:col-span-2 lg:col-span-2 bg-card/50">
             <CardHeader>
               <CardTitle className="font-headline">Portfolio Performance</CardTitle>
               <CardDescription>Last 7 months</CardDescription>
